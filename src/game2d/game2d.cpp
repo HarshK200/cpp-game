@@ -12,7 +12,7 @@
 #include "src/game2d/trees.cpp"
 
 
-// ================== Renderer Layer Services Definitions ==================
+// ================== Game Layer Services Definitions ==================
 struct Game
 {
     Camera2d* Camera;

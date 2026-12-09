@@ -137,9 +137,12 @@
 	- NOTE(harsh): there is no GOD DAMN need for a interpolation_alpha cause everything moves by whole interger pixels!!!
 	IF YOU INTERPOLATE THAT WILL CAUSE A GOD DMAN JITTER
 
-[ ] Better looking tiles, drawn and dual grid tile system.
+[ ] DUAL GRID TILE SYSTEM for seemless transition between different tile types *watch jesscodes video*.
+[ ] Better looking tiles.
+[ ] Imtermidieate mode UI.
 [ ] Hot texture reloading.
 [ ] Figure out AnimatedSprite2d.
+[ ] Collision system look into AABB collision by watching cakez celeste clone video.
 [ ] Setup Audio Layer (use XAudio2 built into windows 11 SDK, low to mid level API)
 	- NOTE: Audio API used by Handmade hero i.e. DirectSound is long depricated Deprecated since
 	the era of DirectX 8/Vista.
@@ -147,6 +150,17 @@
 **DON'T WRITE RENDER GROUPS Either, just have RenderCommandType and have renderer sort them for**
 **rendering in batches based on aforementioned RenderCommandType and a sortkey/layer for Correct**
 **Render ordering and blending**
+[ ] Player movement:
+	- Better responsive player controller
+	- Dash/roll
+[ ] Actually start working on game core stuff:
+	- like better world generation
+	- towns generation
+	- connected path between towns
+	- One dungeon MUST spawn a little away from the town
+	- Enemies out side the dungeon
+	- combat system with enemies outside the Dungeon
+	- weapons, damage health, etc...
 [ ] Particle system.
 
 ### Done:

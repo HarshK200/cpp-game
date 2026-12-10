@@ -13,20 +13,6 @@
 #include "third_party/fast_noise_lite.h"
 #endif
 
-inline constexpr int TILE_PIXEL_SCALE = 16;
-inline constexpr int TILEMAP_SIZE = 20;
-inline constexpr int CHUNK_SIZE = 32;
-inline constexpr int TILEMAP_CHUNK_HASH_SIZE = 4096;
-
-enum TileType
-{
-    TILE_GRASS = 0,
-    TILE_WATER = 1,
-    TILE_DIRT = 2,
-    TILE_SAND = 3,
-    TILE_TYPE_COUNT,
-};
-
 struct Tile
 {
     TileType TileType;
@@ -44,7 +30,7 @@ struct TileChunk
 struct TileMap
 {
     // TODO(harsh): what does TILEMAP_CHUNK_BUCKET_SIZE power of 2 affect? is that bad?
-    TileChunk* ChunkHash[TILEMAP_CHUNK_HASH_SIZE];
+    TileChunk* ChunkHash[CHUNK_HASH_SIZE];
 
     fnl_state Noise;
 };
@@ -121,12 +107,10 @@ uint32_t HashChunkCoords(Vec2i chunk_coords)
 {
     uint32_t x = (uint32_t)chunk_coords.x;
     uint32_t y = (uint32_t)chunk_coords.y;
-
     // TODO(harsh): why are we using uint32_t? also how in the fuck does this even work?
     uint32_t hash = x * 0x8da6b343;
     hash ^= y * 0xd8163841;
-
-    return hash % TILEMAP_CHUNK_HASH_SIZE;
+    return hash % CHUNK_HASH_SIZE;
 }
 
 void SetChunkInTilemap(TileMap* tilemap, TileChunk* chunk)
@@ -195,13 +179,13 @@ void GenerateChunkTiles(TileChunk* chunk, fnl_state* noise)
                 tile_grid_coords.x,
                 tile_grid_coords.y);
 
-            tile->TileType = TILE_DIRT;
+            tile->TileType = TileType::TILE_DIRT;
             if (noise_sample < 0.35)
-                tile->TileType = TILE_GRASS;
+                tile->TileType = TileType::TILE_GRASS;
             if (noise_sample < -0.25)
-                tile->TileType = TILE_SAND;
+                tile->TileType = TileType::TILE_SAND;
             if (noise_sample < -0.30)
-                tile->TileType = TILE_WATER;
+                tile->TileType = TileType::TILE_WATER;
         }
     }
 }
@@ -263,7 +247,7 @@ TileMap* TileMapCreateAndInit(AppMemory* memory)
 
 
     tilemap->Noise = fnlCreateState();
-    tilemap->Noise.seed = 696732902;
+    tilemap->Noise.seed = 996732902;
     tilemap->Noise.noise_type = FNL_NOISE_PERLIN;
     tilemap->Noise.frequency = 0.01f;
     tilemap->Noise.fractal_type = FNL_FRACTAL_FBM; // how to combine octaves

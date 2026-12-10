@@ -136,11 +136,11 @@
 	- The bug was because i was interpolating when there was no FUCKING NEED TO INTERPOLATE!!!!
 	- NOTE(harsh): there is no GOD DAMN need for a interpolation_alpha cause everything moves by whole interger pixels!!!
 	IF YOU INTERPOLATE THAT WILL CAUSE A GOD DMAN JITTER
-
+	
 [ ] DUAL GRID TILE SYSTEM for seemless transition between different tile types *watch jesscodes video*.
 	- store tile types as uint8_t rather than a 4-byte enum, since that cuts the memory and
 	file size by 4x.
-	
+
 [ ] Better looking tiles.
 [ ] Imtermidieate mode UI.
 [ ] Hot texture reloading.

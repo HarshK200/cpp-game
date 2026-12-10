@@ -83,6 +83,17 @@ inline Vec2i AbsVec(const Vec2i& vec)
     return {std::abs(vec.x), std::abs(vec.y)};
 }
 
+// Returns the hash of the chunk coordinates passed in
+inline uint32_t HashVec(Vec2i& vec, int hash_size)
+{
+    uint32_t x = (uint32_t)vec.x;
+    uint32_t y = (uint32_t)vec.y;
+    // TODO(harsh): why are we using uint32_t? also how in the fuck does this even work?
+    uint32_t hash = x * 0x8da6b343;
+    hash ^= y * 0xd8163841;
+    return hash % hash_size;
+}
+
 inline Vec2 NormalizeVec(const Vec2& vec)
 {
     // pythagoras thorem

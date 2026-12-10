@@ -1,5 +1,6 @@
 #pragma once
 
+#include "src/pch.h"
 
 enum TextureID
 {
@@ -28,4 +29,13 @@ enum UniformBufferID
     UNIFORM_PER_FRAME_BUFFER = 0,
     UNIFORM_UPSCALE_BUFFER = 1,
     UNIFORM_BUFFER_COUNT
+};
+
+enum TileType : uint8_t
+{
+    TILE_GRASS = 0,
+    TILE_WATER = 1,
+    TILE_DIRT = 2,
+    TILE_SAND = 3,
+    TILE_TYPE_COUNT,
 };

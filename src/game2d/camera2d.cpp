@@ -50,10 +50,9 @@ void Camera2dUpdate(Camera2d* camera, InputManager* im)
 #ifdef ISEKAIED_DEBUG
     // Zoom only for debug
     if (im->IsActionSinglePressed(ACTION_ZOOM_IN_DEBUG))
-        camera->Zoom += 0.1f;
+        camera->Zoom += 0.25f;
     if (im->IsActionSinglePressed(ACTION_ZOOM_OUT_DEBUG))
-        if (camera->Zoom > 0.1f)
-            camera->Zoom -= 0.1f;
+        camera->Zoom = ((camera->Zoom - 0.25f) < 0.25) ? 0.25 : (camera->Zoom - 0.25f);
     if (im->IsActionPressed(ACTION_ZOOM_RESET_DEBUG))
         camera->Zoom = 1.0f;
 #endif

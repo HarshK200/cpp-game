@@ -72,6 +72,10 @@ inline Vec2i operator-(const Vec2i& left, const Vec2i& right)
 {
     return {left.x - right.x, left.y - right.y};
 }
+inline bool operator==(const Vec2i& left, const Vec2i& right)
+{
+    return left.x == right.x && left.y == right.y;
+}
 
 
 inline Vec2 AbsVec(const Vec2& vec)

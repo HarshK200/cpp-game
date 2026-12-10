@@ -256,9 +256,9 @@ TileMap* TileMapCreateAndInit(AppMemory* memory)
     tilemap->Noise.gain = 1.0f;       // aka persistance y-axis knob
 
     // generate a TILEMAP_SIZE x TILEMAP_SIZE chunks tilemap
-    for (int chunk_y = -(TILEMAP_SIZE / 2); chunk_y < (TILEMAP_SIZE / 2); chunk_y++)
+    for (int chunk_y = -(WORLD_SIZE / 2); chunk_y < (WORLD_SIZE / 2); chunk_y++)
     {
-        for (int chunk_x = -(TILEMAP_SIZE / 2); chunk_x < (TILEMAP_SIZE / 2); chunk_x++)
+        for (int chunk_x = -(WORLD_SIZE / 2); chunk_x < (WORLD_SIZE / 2); chunk_x++)
         {
             TileChunk* chunk = ArenaAlloc<TileChunk>(&memory->PermanentAllocator, sizeof(TileChunk));
             if (!chunk)

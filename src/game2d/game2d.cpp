@@ -7,7 +7,7 @@
 // internal game sub_modules implementations
 #include "src/game2d/sprite2d.cpp" // sprite2d is a shadered module
 #include "src/game2d/player.cpp"
-#include "src/game2d/tilemap.cpp"
+#include "src/game2d/world.cpp"
 #include "src/game2d/camera2d.cpp"
 #include "src/game2d/trees.cpp"
 
@@ -17,8 +17,7 @@ struct Game
 {
     Camera2d* Camera;
     Player* Player;
-    TileMap* TileMap;
-    Tree* Tree;
+    World World;
 };
 
 // creates a new game with the "new" keyword and returns the pointer to it
@@ -32,8 +31,8 @@ EXPORT_FN Game* GameCreateAndInit(AppMemory* memory)
 
     g->Camera = Camera2dCreateAndInit(memory);
     g->Player = PlayerCreateAndInit(memory);
-    g->TileMap = TileMapCreateAndInit(memory);
-    g->Tree = TreesCreateAndInit(memory);
+
+    WorldGenerate(memory, &g->World, 6969669);
 
     return g;
 }
@@ -57,7 +56,5 @@ EXPORT_FN void GameQueueRender(AppMemory* memory, Game* g, RenderData* render_da
 {
     Camera2dQueueRender(g->Camera, render_data);
 
-    TileMapQueueRender(memory, g->TileMap, g->Player->Position, render_data);
-    TreesQueueRender(memory, g->Tree, render_data);
     PlayerQueueRender(memory, g->Player, render_data);
 }

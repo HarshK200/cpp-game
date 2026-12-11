@@ -5,11 +5,12 @@
 #include "src/utils/arena_allocator.h"
 
 // internal game sub_modules implementations
-#include "src/game2d/sprite2d.cpp" // sprite2d is a shadered module
-#include "src/game2d/player.cpp"
 #include "src/game2d/world.cpp"
-#include "src/game2d/camera2d.cpp"
 #include "src/game2d/trees.cpp"
+#include "src/game2d/player.cpp"
+#include "src/game2d/tilemap.cpp"
+#include "src/game2d/sprite2d.cpp" // sprite2d is a shadered module
+#include "src/game2d/camera2d.cpp"
 
 
 // ================== Game Layer Services Definitions ==================
@@ -18,6 +19,8 @@ struct Game
     Camera2d* Camera;
     Player* Player;
     World World;
+    Tilemap* DataGridTilemap;
+    Tilemap* DisplayGridTilemap;
 };
 
 // creates a new game with the "new" keyword and returns the pointer to it
@@ -27,7 +30,7 @@ EXPORT_FN Game* GameCreateAndInit(AppMemory* memory)
 {
     LOG_INFO("Game Init");
 
-    Game* g = ArenaAlloc<Game>(&memory->PermanentAllocator, sizeof(Game));
+    Game* g = ArenaAlloc<Game>(&memory->PermanentAllocator);
 
     g->Camera = Camera2dCreateAndInit(memory);
     g->Player = PlayerCreateAndInit(memory);

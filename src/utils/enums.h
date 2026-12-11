@@ -5,7 +5,7 @@
 enum TextureID
 {
     TEXTURE_ENTITY_ATLAS = 0,
-    TEXTURE_TILEMAP_ATLAS = 1,
+    TEXTURE_DEBUG_ATLAS = 1,
     TEXTURE_COUNT
 };
 

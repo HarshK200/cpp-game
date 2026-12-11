@@ -14,7 +14,7 @@ inline constexpr int unsigned MAX_RENDER_COMMANDS_PER_FRAME = 100000;
 inline constexpr int unsigned MAX_INSTANCE_BUFFER_SIZE = 10000;
 
 // World/Tilemap related
-inline constexpr int WORLD_SIZE = 20;
+inline constexpr int WORLD_SIZE = 50;
 inline constexpr int CHUNK_SIZE = 32;
 inline constexpr int CHUNK_HASH_SIZE = 4096;
 inline constexpr int TILE_PIXEL_SCALE = 16;

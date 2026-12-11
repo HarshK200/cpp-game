@@ -240,7 +240,7 @@ LRESULT CALLBACK WindowMessageCallback(HWND window, UINT message, WPARAM wparam,
 */
 PlatformWindow* PlatformOpenWindow(AppMemory* memory, InputManager* input_manager)
 {
-    PlatformWindow* window = ArenaAlloc<PlatformWindow>(&memory->PermanentAllocator, sizeof(PlatformWindow));
+    PlatformWindow* window = ArenaAlloc<PlatformWindow>(&memory->PermanentAllocator);
 
     HINSTANCE instance = GetModuleHandle(0);
     WNDCLASS window_class = {};

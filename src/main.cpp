@@ -92,7 +92,7 @@ int main()
     App.ShouldClose = false;
     App.Memory.PermanentAllocator = CreateArena(64 * MegaByte);
     App.Memory.TempAllocator = CreateArena(1 * GigaByte);
-    App.InputManager = ArenaAlloc<InputManager>(&App.Memory.PermanentAllocator, sizeof(InputManager));
+    App.InputManager = ArenaAlloc<InputManager>(&App.Memory.PermanentAllocator);
 
     // Reload Game DLL
     ReloadGameDLL(&App.Memory.TempAllocator, &App.GameDLL);

@@ -446,7 +446,7 @@ void RenderPass_Game(AppMemory* memory, Renderer* r, RenderData* render_data)
             LOG_ASSERT(
                 (render_command.Instanced == false && render_command.NoOfInstances == 0),
                 "no_of_instances MUST be 0 when render_command.instanced is false")
-            entity_data = ArenaAlloc<EntityData>(&memory->TempAllocator, sizeof(EntityData) * 1);
+            entity_data = ArenaAlloc<EntityData>(&memory->TempAllocator);
             instances_to_draw = 1;
             entity_data[0].Model = render_command.Transforms[0];
             entity_data[0].UVMinMax = GetSpriteUvMinMax(render_command.SpriteCoords[0], render_command.SpriteScale[0], texture);
@@ -459,7 +459,7 @@ void RenderPass_Game(AppMemory* memory, Renderer* r, RenderData* render_data)
                 (render_command.Instanced == true && render_command.NoOfInstances > 1),
                 "no_of_instances MUST be above 1 when render_command.instanced is true")
             LOG_ASSERT(render_command.NoOfInstances <= MAX_INSTANCE_BUFFER_SIZE, "no_of_instances EXCEDED MAX_INSTANCE_BUFFER_SIZE")
-            entity_data = ArenaAlloc<EntityData>(&memory->TempAllocator, sizeof(EntityData) * render_command.NoOfInstances);
+            entity_data = (EntityData*)ArenaAlloc(&memory->TempAllocator, sizeof(EntityData) * render_command.NoOfInstances);
             instances_to_draw = render_command.NoOfInstances;
             for (int i = 0; i < render_command.NoOfInstances; i++)
             {
@@ -576,7 +576,7 @@ void RenderPass_Upscale(Renderer* r, RenderData* render_data)
 Renderer* RendererCreateAndInit(AppMemory* memory, PlatformWindow* window)
 {
     LOG_INFO("Renderer Init");
-    Renderer* r = ArenaAlloc<Renderer>(&memory->PermanentAllocator, sizeof(Renderer));
+    Renderer* r = ArenaAlloc<Renderer>(&memory->PermanentAllocator);
 
     HRESULT result = SetupD3D11(window->Handle, r);
     if (FAILED(result))

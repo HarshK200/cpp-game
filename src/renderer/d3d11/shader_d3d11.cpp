@@ -61,7 +61,7 @@ Shader* CreateShader(
     UINT instance_buffer_stride)
 {
     ID3DBlob *vs_blob = nullptr, *ps_blob = nullptr, *error_blob = nullptr;
-    Shader* shader = ArenaAlloc<Shader>(&memory->PermanentAllocator, sizeof(Shader));
+    Shader* shader = ArenaAlloc<Shader>(&memory->PermanentAllocator);
 
     // check if the shader file exists or not
     if (!GameFileIO::FileExists(shader_file_path))

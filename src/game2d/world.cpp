@@ -1,3 +1,5 @@
+#pragma once
+
 // utils
 #include "src/pch.h"
 #include "src/utils/log.h"
@@ -84,13 +86,12 @@ void WorldGenerate(AppMemory* memory, World* world, int seed)
     world->Noise.lacunarity = 2.0f; // x-axis knob
     world->Noise.gain = 1.0f;       // aka persistance y-axis knob
 
-
     for (int chunk_y = -(WORLD_SIZE / 2); chunk_y < (WORLD_SIZE / 2); chunk_y++)
     {
         for (int chunk_x = -(WORLD_SIZE / 2); chunk_x < (WORLD_SIZE / 2); chunk_x++)
         {
             // creating a chunk
-            Chunk* chunk = ArenaAlloc<Chunk>(&memory->PermanentAllocator, sizeof(Chunk));
+            Chunk* chunk = ArenaAlloc<Chunk>(&memory->PermanentAllocator);
             if (!chunk)
             {
                 LOG_ASSERT(chunk, "Chunk creation failed");

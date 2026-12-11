@@ -106,11 +106,11 @@ namespace GameFileIO
     inline char* ReadFileBinary(
         ArenaAllocator* temp_allocator,
         const char* filepath,
-        int* filesize_ptr)
+        int* filesize)
     {
         LOG_ASSERT(temp_allocator, "Invalid temp_allocator pointer provided");
         LOG_ASSERT(filepath, "No filepath provided");
-        LOG_ASSERT(filesize_ptr, "Invalid filesize pointer provided");
+        LOG_ASSERT(filesize, "Invalid filesize pointer provided");
 
         // open the file
         FILE* file = fopen(filepath, "rb");
@@ -120,15 +120,15 @@ namespace GameFileIO
         }
 
         // get the file size
-        *filesize_ptr = GameFileIO::GetFileSize(file);
-        if (*filesize_ptr < 0)
+        *filesize = GameFileIO::GetFileSize(file);
+        if (*filesize < 0)
         {
             fclose(file);
             return nullptr;
         }
 
         // allocate the buffer to read the file into of size filsize
-        char* file_buffer = ArenaAlloc<char>(temp_allocator, *filesize_ptr);
+        char* file_buffer = (char*)ArenaAlloc(temp_allocator, *filesize);
         if (!file_buffer)
         {
             fclose(file);
@@ -136,8 +136,8 @@ namespace GameFileIO
         }
 
         // read the file into the file_buffer
-        size_t bytes_read = fread(file_buffer, sizeof(char), *filesize_ptr, file);
-        if (bytes_read != (size_t)*filesize_ptr)
+        size_t bytes_read = fread(file_buffer, sizeof(char), *filesize, file);
+        if (bytes_read != (size_t)*filesize)
         {
             fclose(file);
             return nullptr;

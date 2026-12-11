@@ -138,8 +138,11 @@
 	IF YOU INTERPOLATE THAT WILL CAUSE A GOD DMAN JITTER
 	
 [ ] DUAL GRID TILE SYSTEM for seemless transition between different tile types *watch jesscodes video*.
-	- store tile types as uint8_t rather than a 4-byte enum, since that cuts the memory and
+	[x] store tile types as uint8_t rather than a 4-byte enum, since that cuts the memory and
 	file size by 4x.
+	[x] Seperate the tilemap and the world chunk data
+	[ ] data tile grid render
+	[ ] display grid render
 
 [ ] Better looking tiles.
 [ ] Imtermidieate mode UI.

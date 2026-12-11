@@ -10,8 +10,6 @@ struct SpriteSheet2d
 {
     MeshID MeshId;
     TextureID TextureId;
-
-    // TODO(harsh): Add a Sprite-offset
 };
 
 struct Sprite2d

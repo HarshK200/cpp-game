@@ -18,7 +18,7 @@ struct Tree
 
 Tree* TreesCreateAndInit(AppMemory* memory)
 {
-    Tree* tree = ArenaAlloc<Tree>(&memory->PermanentAllocator, sizeof(Tree) * 1);
+    Tree* tree = ArenaAlloc<Tree>(&memory->PermanentAllocator);
     tree->Position = {50, 0};
     tree->Sprite = {
         {
@@ -35,20 +35,20 @@ Tree* TreesCreateAndInit(AppMemory* memory)
 
 void TreesQueueRender(AppMemory* memory, Tree* tree, RenderData* render_data)
 {
-    RenderCommand* render_command = ArenaAlloc<RenderCommand>(&memory->TempAllocator, sizeof(RenderCommand));
+    RenderCommand* render_command = ArenaAlloc<RenderCommand>(&memory->TempAllocator);
     render_command->LayerId = LAYER_FOREGROUND;
     render_command->MeshId = tree->Sprite.SpriteSheet.MeshId;
     render_command->TextureId = tree->Sprite.SpriteSheet.TextureId;
     // TODO(harsh): this is just a temp test, make this an instanced draw in the future
     render_command->Instanced = false;
     render_command->NoOfInstances = 0;
-    render_command->Transforms = ArenaAlloc<Mat4>(&memory->TempAllocator, sizeof(Mat4) * 1);
+    render_command->Transforms = ArenaAlloc<Mat4>(&memory->TempAllocator);
     render_command->Transforms[0] = ModelMat4(
         tree->Position + tree->Sprite.Offset,
         {(float)tree->Sprite.Scale.x, (float)tree->Sprite.Scale.y});
     render_command->SortOrder = CalculateSortOrder(tree->Position);
-    render_command->SpriteCoords = ArenaAlloc<Vec2i>(&memory->TempAllocator, sizeof(Vec2i) * 1);
-    render_command->SpriteScale = ArenaAlloc<Vec2i>(&memory->TempAllocator, sizeof(Vec2i) * 1);
+    render_command->SpriteCoords = ArenaAlloc<Vec2i>(&memory->TempAllocator);
+    render_command->SpriteScale = ArenaAlloc<Vec2i>(&memory->TempAllocator);
     *render_command->SpriteCoords = tree->Sprite.TexelCoords;
     *render_command->SpriteScale = tree->Sprite.Scale;
 

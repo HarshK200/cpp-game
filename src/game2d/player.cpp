@@ -26,7 +26,7 @@ struct Player
 */
 Player* PlayerCreateAndInit(AppMemory* memory)
 {
-    Player* player = ArenaAlloc<Player>(&memory->PermanentAllocator, sizeof(Player));
+    Player* player = ArenaAlloc<Player>(&memory->PermanentAllocator);
     player->Position = {0.0f, 0.0f};
     player->Speed = 100.0f;
     player->Sprite = {
@@ -64,13 +64,13 @@ void PlayerUpdate(Player* player, InputManager* im)
 // Queues the player render command by pushing it to render_data.commands
 void PlayerQueueRender(AppMemory* memory, Player* player, RenderData* render_data)
 {
-    RenderCommand* render_command = ArenaAlloc<RenderCommand>(&memory->TempAllocator, sizeof(RenderCommand));
+    RenderCommand* render_command = ArenaAlloc<RenderCommand>(&memory->TempAllocator);
     render_command->LayerId = LAYER_FOREGROUND;
     render_command->MeshId = player->Sprite.SpriteSheet.MeshId;
     render_command->TextureId = player->Sprite.SpriteSheet.TextureId;
     render_command->Instanced = false;
     render_command->NoOfInstances = 0;
-    render_command->Transforms = ArenaAlloc<Mat4>(&memory->TempAllocator, sizeof(Mat4) * 1);
+    render_command->Transforms = ArenaAlloc<Mat4>(&memory->TempAllocator);
 
     Vec2 snapped_pos = FloorVec(player->Position);
     snapped_pos.x += player->Sprite.Offset.x;
@@ -80,8 +80,8 @@ void PlayerQueueRender(AppMemory* memory, Player* player, RenderData* render_dat
         {(float)player->Sprite.Scale.x, (float)player->Sprite.Scale.y});
 
     render_command->SortOrder = CalculateSortOrder(player->Position);
-    render_command->SpriteCoords = ArenaAlloc<Vec2i>(&memory->TempAllocator, sizeof(Vec2i) * 1);
-    render_command->SpriteScale = ArenaAlloc<Vec2i>(&memory->TempAllocator, sizeof(Vec2i) * 1);
+    render_command->SpriteCoords = ArenaAlloc<Vec2i>(&memory->TempAllocator);
+    render_command->SpriteScale = ArenaAlloc<Vec2i>(&memory->TempAllocator);
     *render_command->SpriteCoords = player->Sprite.TexelCoords;
     *render_command->SpriteScale = player->Sprite.Scale;
 

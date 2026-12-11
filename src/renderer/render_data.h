@@ -58,12 +58,10 @@ struct RenderData
 
 inline RenderData* CreateFrameRenderData(ArenaAllocator* temp_arena_allocator)
 {
-    RenderData* render_data = ArenaAlloc<RenderData>(
-        temp_arena_allocator,
-        sizeof(RenderData));
+    RenderData* render_data = ArenaAlloc<RenderData>(temp_arena_allocator);
 
     // NOTE(harsh): allocating space for 100 render commands per frame. *FOR NOW, MIGHT CHANGE LATER*
-    render_data->RenderCommands = ArenaAlloc<RenderCommand>(
+    render_data->RenderCommands = (RenderCommand*)ArenaAlloc(
         temp_arena_allocator,
         sizeof(RenderCommand) * MAX_RENDER_COMMANDS_PER_FRAME);
     render_data->MaxCommands = MAX_RENDER_COMMANDS_PER_FRAME;

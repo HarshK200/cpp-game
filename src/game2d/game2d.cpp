@@ -36,7 +36,8 @@ EXPORT_FN Game* GameCreateAndInit(AppMemory* memory)
     g->Player = PlayerCreateAndInit(memory);
 
     WorldGenerate(memory, &g->World, 6969669);
-    g->DataTilemap = DataTilemapCreateAndInit(memory, &g->World);
+    // g->DataTilemap = DataTilemapCreateAndInit(memory, &g->World);
+    g->DisplayTilemap = DisplayTilemapCreateAndInit(memory, &g->World);
 
     return g;
 }
@@ -61,5 +62,6 @@ EXPORT_FN void GameQueueRender(AppMemory* memory, Game* g, RenderData* render_da
     Camera2dQueueRender(g->Camera, render_data);
 
     PlayerQueueRender(memory, g->Player, render_data);
-    DataTilemapQueueRender(memory, g->DataTilemap, &g->World, g->Player->Position, render_data);
+    // DataTilemapQueueRender(memory, g->DataTilemap, &g->World, g->Player->Position, render_data);
+    DisplayTilemapQueueRender(memory, g->DisplayTilemap, &g->World, g->Player->Position, render_data);
 }

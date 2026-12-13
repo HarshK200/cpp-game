@@ -143,6 +143,11 @@
 	[x] Seperate the tilemap and the world chunk data
 	[x] data grid tilemap render
 	[ ] display grid tilemap render
+		[ ] water as base tile
+		[x] Grass tiles
+		[ ] Sand tiles
+		[ ] Dirt tiles
+		[ ] use base color on the tiles other than corners to sample a texture onto them
 
 [ ] Better looking tiles.
 [ ] Imtermidieate mode UI.

@@ -133,6 +133,7 @@ int LoadAllTextures(
     const char* texture_paths[TEXTURE_COUNT] = {
         /* TEXTURE_ENTITY_ATLAS */ "C:/Users/harsh/Dev/cpp_game/assets/textures/entity_texture_atlas.png",
         /* TEXTURE_DEBUG_ATLAS */ "C:/Users/harsh/Dev/cpp_game/assets/textures/debug_texture_atlas.png",
+        /* TEXTURE_TILEMAP_ATLAS */ "C:/Users/harsh/Dev/cpp_game/assets/textures/tilemap_texture_atlas.png",
     };
 
 
@@ -143,7 +144,9 @@ int LoadAllTextures(
     texture_array_buffer[TEXTURE_DEBUG_ATLAS] = CreateTexture(device, texture_paths[TEXTURE_DEBUG_ATLAS], memory);
     if (!texture_array_buffer[TEXTURE_DEBUG_ATLAS])
         return -1;
-
+    texture_array_buffer[TEXTURE_TILEMAP_ATLAS] = CreateTexture(device, texture_paths[TEXTURE_TILEMAP_ATLAS], memory);
+    if (!texture_array_buffer[TEXTURE_TILEMAP_ATLAS])
+        return -1;
 
     return 0;
 }

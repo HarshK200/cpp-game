@@ -34,6 +34,13 @@ struct World
 // =================================================================================
 //                          TILE, CHUNK GETTER & SETTER
 // =================================================================================
+Chunk* GetChunkByChunkCoords(World* world, Vec2i chunk_coords)
+{
+    Chunk* chunk = world->ChunkHash[HashVec(chunk_coords, CHUNK_HASH_SIZE)];
+    while (chunk && chunk->GridCoords != chunk_coords)
+        chunk = chunk->NextInHash;
+    return chunk;
+}
 
 // Returns the tile at provided tile's world co-ordinates
 Tile* GetTileByTileWorldCoords(World* world, Vec2i tile_world_coords)
@@ -41,33 +48,43 @@ Tile* GetTileByTileWorldCoords(World* world, Vec2i tile_world_coords)
     Vec2i chunk_coords = {
         (int)floor((float)tile_world_coords.x / CHUNK_SIZE),
         (int)floor((float)tile_world_coords.y / CHUNK_SIZE)};
-    Chunk* chunk = world->ChunkHash[HashVec(chunk_coords, CHUNK_HASH_SIZE)];
-    while (chunk && chunk->GridCoords != chunk_coords)
-        chunk = chunk->NextInHash;
+    Chunk* chunk = GetChunkByChunkCoords(world, chunk_coords);
     LOG_ASSERT(chunk, "Unable to find the chunk with coords: {%d, %d}", chunk_coords.x, chunk_coords.y);
 
     Vec2i tiles_spanned_from_origin = {chunk_coords.x * CHUNK_SIZE, chunk_coords.y * CHUNK_SIZE};
-    // local co-ordinates for this tile relative to the chunk it belongs in
+    // local co-ordinates of this tile relative to the chunk it belongs in
     Vec2i tile_chunk_coords = tile_world_coords - tiles_spanned_from_origin;
     Tile* tile = &chunk->Tiles[(CHUNK_SIZE * tile_chunk_coords.y) + tile_chunk_coords.x];
     return tile;
 }
 
 // Returns the tile in a chunk at the its provided chunk co-ordinates
-Tile* GetTileByTileChunkCoords(Chunk* chunk, Vec2i tile_local_coords)
+Tile* GetTileByTileChunkCoords(Chunk* chunk, Vec2i tile_chunk_coords)
 {
-    return &chunk->Tiles[(CHUNK_SIZE * tile_local_coords.y) + tile_local_coords.x];
+    return &chunk->Tiles[(CHUNK_SIZE * tile_chunk_coords.y) + tile_chunk_coords.x];
 }
+
+// =================================================================================
+//                      COORDINATE CONVERSION HELPERS
+// =================================================================================
 /*
     Takes tile_chunk_coordinates and pointer to the chunk the tile belongs to
     Returns the tile world coordinates
 */
-Vec2i TileChunkToWorld_Coords(Chunk* chunk, Vec2i tile_chunk_coords)
+Vec2i TileChunkToWorld_Coords(Vec2i chunk_grid_coords, Vec2i tile_chunk_coords)
 {
     Vec2i tiles_spanned_from_origin = {
-        chunk->GridCoords.x * CHUNK_SIZE,
-        chunk->GridCoords.y * CHUNK_SIZE};
+        chunk_grid_coords.x * CHUNK_SIZE,
+        chunk_grid_coords.y * CHUNK_SIZE};
     return tiles_spanned_from_origin + tile_chunk_coords;
+}
+Vec2i WorldPosToChunkCoords(Vec2 world_pos)
+{
+    float chunk_pixel_scale = (float)(TILE_PIXEL_SCALE * CHUNK_SIZE);
+    return {
+        (int)floor(world_pos.x / chunk_pixel_scale),
+        (int)floor(world_pos.y / chunk_pixel_scale),
+    };
 }
 
 

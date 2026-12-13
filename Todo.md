@@ -141,8 +141,8 @@
 	[x] store tile types as uint8_t rather than a 4-byte enum, since that cuts the memory and
 	file size by 4x.
 	[x] Seperate the tilemap and the world chunk data
-	[ ] data tile grid render
-	[ ] display grid render
+	[x] data grid tilemap render
+	[ ] display grid tilemap render
 
 [ ] Better looking tiles.
 [ ] Imtermidieate mode UI.

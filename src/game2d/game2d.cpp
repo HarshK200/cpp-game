@@ -19,8 +19,8 @@ struct Game
     Camera2d* Camera;
     Player* Player;
     World World;
-    Tilemap* DataGridTilemap;
-    Tilemap* DisplayGridTilemap;
+    Tilemap* DataTilemap;
+    Tilemap* DisplayTilemap;
 };
 
 // creates a new game with the "new" keyword and returns the pointer to it
@@ -36,6 +36,7 @@ EXPORT_FN Game* GameCreateAndInit(AppMemory* memory)
     g->Player = PlayerCreateAndInit(memory);
 
     WorldGenerate(memory, &g->World, 6969669);
+    g->DataTilemap = DataTilemapCreateAndInit(memory, &g->World);
 
     return g;
 }
@@ -60,4 +61,5 @@ EXPORT_FN void GameQueueRender(AppMemory* memory, Game* g, RenderData* render_da
     Camera2dQueueRender(g->Camera, render_data);
 
     PlayerQueueRender(memory, g->Player, render_data);
+    DataTilemapQueueRender(memory, g->DataTilemap, &g->World, g->Player->Position, render_data);
 }
